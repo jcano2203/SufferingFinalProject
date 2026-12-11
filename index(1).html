@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Bottom</title>
+<meta name="claude:search" content="A scrolling literary website about suffering: the reader descends through four levels, the Book of Job, King Lear, Primo Levi's Survival in Auschwitz and Nathanael West's Miss Lonelyhearts, as the page grows darker. Deep red and black design; counters fall to zero, a name scrambles into a prisoner number, and each level ends with what remains. A depth gauge tracks the descent. A creative project for a college honors seminar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#ece6da;--mute:#b0a3a3;--line:#ffffff1f;--red:#e2483c;--keep:#f0d6c8;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0808;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 1em}
+a{color:var(--keep)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+q,.q{font-family:var(--serif);font-style:italic}
+cite{font-style:normal;font-size:14px;color:var(--mute);display:block;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.gauge{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:10;display:flex;gap:10px;align-items:stretch;height:62vh;font-size:12px;color:var(--mute);pointer-events:none}
+.rail{width:2px;background:var(--line);position:relative;border-radius:2px}
+.fill{position:absolute;left:0;top:0;width:2px;background:var(--keep);height:0}
+.dot{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--keep);top:0;transform:translateY(-6px);box-shadow:0 0 14px var(--keep)}
+.ticks{position:relative;width:96px}
+.ticks span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap;transition:color .3s}
+.ticks span.on{color:var(--ink);font-weight:600}
+.readout{position:fixed;left:0;right:0;top:0;z-index:10;display:none;background:#0a0808cc;backdrop-filter:blur(6px);font-size:13px;padding:8px 16px;color:var(--mute)}
+.readout i{display:block;height:2px;background:var(--keep);width:0;margin-top:6px;font-style:normal}
+@media(min-width:901px){.wrap{padding-right:150px}}
+@media(max-width:900px){.gauge{display:none}.readout{display:block}}
+</style>
+<div class="gauge" aria-hidden="true"><div class="ticks" id="ticks"></div><div class="rail"><div class="fill" id="fill"></div><div class="dot" id="dot"></div></div></div>
+<div class="readout" aria-hidden="true"><span id="rtext">Surface · depth 0%</span><i id="rbar"></i></div>
+
+<style>
+.surface{min-height:100vh;display:grid;align-content:center;background:linear-gradient(#5e1219,#33090d);padding:80px 0 60px;position:relative;overflow:hidden}
+.surface h1{font-size:clamp(56px,11vw,132px);letter-spacing:-.02em;color:#f6f1e6}
+.surface .lede{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:30em;margin:22px 0 28px;color:#f0ebe0}
+.surface .by{font-size:14px;color:#e3c6c6}
+.down{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:#f6f1e6;text-decoration:none;font-weight:500;border:1px solid #ffffff55;border-radius:999px;padding:12px 20px;min-height:44px}
+.down:hover{background:#ffffff14}
+.down b{display:inline-block;animation:sink 1.8s ease-in-out infinite}
+.levels{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff30;max-width:760px}
+.levels li{background:#470e14;padding:12px 14px;font-size:14px;color:#ecd6d6}
+.levels b{display:block;font-family:var(--serif);font-size:18px;color:#fff;font-weight:600}
+@keyframes sink{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(max-width:640px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="surface" data-name="Surface" id="surface">
+  <div class="wrap">
+    <h1>On the Bottom</h1>
+    <p class="lede">Each of these characters loses almost everything. Scroll down to follow them to the bottom and see what is left.</p>
+    <p class="by">Jorge Cano · HNSM 465 · Fall 2026</p>
+    <a class="down" href="#job">Begin the descent <b>↓</b></a>
+    <ol class="levels">
+      <li><b>I</b>The Book of Job</li>
+      <li><b>II</b>King Lear</li>
+      <li><b>III</b>Primo Levi</li>
+      <li><b>IV</b>Miss Lonelyhearts</li>
+    </ol>
+  </div>
+</header>
+
+<style>
+.lvl{padding:110px 0 120px;position:relative}
+.lvl .no{font-family:var(--serif);font-size:15px;color:var(--mute);margin-bottom:10px;display:block}
+.lvl h2{font-size:clamp(40px,6.5vw,76px);margin-bottom:18px}
+.lvl .intro{font-size:19px;max-width:38em;color:#d8d3c9}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:56px}
+.lab{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;display:block}
+.taken{list-style:none;margin:0;padding:0}
+.taken li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:18px;transition:color .6s,opacity .6s}
+.taken .n{font-family:var(--serif);font-size:30px;font-weight:600;min-width:3.6em;font-variant-numeric:tabular-nums}
+.taken li.gone{color:#ffffff66}
+.taken li.gone .t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.quote{margin:0 0 28px;padding-left:18px;border-left:2px solid var(--line)}
+.quote p{font-family:var(--serif);font-size:23px;line-height:1.35;margin:0;white-space:pre-line}
+.quote.who p::before{content:attr(data-who) "  ";font-family:var(--sans);font-style:normal;font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.remains{margin-top:72px;border:1px solid #f0d6c855;border-radius:6px;padding:34px clamp(20px,4vw,44px);background:#8a1c1c1a}
+.remains .lab{color:var(--keep);border-color:#f0d6c844}
+.remains h3{font-size:clamp(28px,3.6vw,40px);color:var(--keep);margin:14px 0 16px}
+.remains p{color:#e2dccf;max-width:42em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:40px}.lvl{padding:80px 0 90px}}
+</style>
+
+<section class="lvl" id="job" data-name="I · Job" style="background:#2b0b0f">
+  <div class="wrap">
+    <span class="no">Level I</span>
+    <h2>The Book of Job</h2>
+    <p class="intro">Job does everything right and still loses everything. His friends tell him he must have sinned. Job refuses to accept that and demands an answer from God.</p>
+    <div class="cols">
+      <div>
+        <span class="lab">What is taken (Job 1:3–2:7)</span>
+        <ul class="taken" data-strike>
+          <li><span class="n" data-n="7000">7,000</span><span class="t">sheep</span></li>
+          <li><span class="n" data-n="3000">3,000</span><span class="t">camels</span></li>
+          <li><span class="n" data-n="500">500</span><span class="t">yoke of oxen</span></li>
+          <li><span class="n" data-n="500">500</span><span class="t">she asses</span></li>
+          <li><span class="n" data-n="7">7</span><span class="t">sons</span></li>
+          <li><span class="n" data-n="3">3</span><span class="t">daughters</span></li>
+          <li><span class="n">—</span><span class="t">his health, <q>from the sole of his foot unto his crown</q></span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="quote reveal"><p>Naked came I out of my mother's womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away.</p><cite>Job 1:21</cite></div>
+        <div class="quote who reveal"><p data-who="Eliphaz">Remember, I pray thee, who ever perished, being innocent?</p><cite>Job 4:7</cite></div>
+        <div class="quote reveal"><p>Miserable comforters are ye all.</p><cite>Job 16:2</cite></div>
+        <div class="quote who reveal"><p data-who="The LORD, out of the whirlwind">Where wast thou when I laid the foundations of the earth?</p><cite>Job 38:4</cite></div>
+      </div>
+    </div>
+    <div class="remains reveal">
+      <span class="lab">At the bottom</span>
+      <h3>His voice and his integrity</h3>
+      <p>Job never stops speaking honestly: <q>till I die I will not remove mine integrity from me</q> (27:5). God never explains why Job suffered, but he does tell the friends they were wrong (42:7).</p>
+      <p>In the end Job gets double his wealth back, and seven sons and three daughters again (42:12–13). But they are new children. The ones who died do not come back.</p>
+      <p>What stands out to me is that Job never gets his answer. When God finally speaks, Job says, <q>I will lay mine hand upon my mouth</q> (40:4). I think what Job finds at the bottom is not an explanation but that he was finally heard: <q>I have heard of thee by the hearing of the ear: but now mine eye seeth thee</q> (42:5).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.knights{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;margin-top:64px}
+.kbig{position:sticky;top:24vh;align-self:start;text-align:center;padding:24px 0}
+.kbig .num{font-family:var(--serif);font-weight:600;font-size:clamp(96px,16vw,200px);line-height:.9;font-variant-numeric:tabular-nums;display:block;transition:color .4s}
+.kbig .num.zero{color:var(--red)}
+.kbig small{display:block;color:var(--mute);margin-top:10px;font-size:15px}
+.kstep{min-height:42vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.kstep.on{opacity:1}
+.kstep p{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0;white-space:pre-line}
+.kstep .sp{font-family:var(--sans);font-size:13px;color:var(--mute);display:block;margin-bottom:6px}
+@media(max-width:820px){.knights{grid-template-columns:minmax(0,1fr);gap:0}.kbig{top:44px;background:#210c0f;z-index:2;padding:10px 0;border-bottom:1px solid var(--line)}.kbig .num{font-size:84px}.kstep{min-height:46vh}}
+</style>
+<section class="lvl" id="lear" data-name="II · Lear" style="background:#210c0f">
+  <div class="wrap">
+    <span class="no">Level II</span>
+    <h2>King Lear</h2>
+    <p class="intro">Lear gives his kingdom to the daughters who flatter him, and then they take the rest. Even his hundred knights get cut down one line at a time.</p>
+    <div class="knights">
+      <div class="kbig"><span class="num" id="knum">100</span><small>knights left</small></div>
+      <div id="ksteps">
+        <div class="kstep" data-k="100"><span class="sp">Lear · 1.1</span><p>Ourself, by monthly course,
+With reservation of an hundred knights…</p></div>
+        <div class="kstep" data-k="50"><span class="sp">Lear · 1.4</span><p>What, fifty of my followers at a clap!</p></div>
+        <div class="kstep" data-k="25"><span class="sp">Regan · 2.4</span><p>I entreat you
+To bring but five-and-twenty.</p></div>
+        <div class="kstep" data-k="5"><span class="sp">Goneril · 2.4</span><p>What need you five-and-twenty, ten, or five?</p></div>
+        <div class="kstep" data-k="0"><span class="sp">Regan · 2.4</span><p>What need one?</p></div>
+        <div class="kstep" data-k="0"><span class="sp">Lear · 2.4</span><p>O, reason not the need! Our basest beggars
+Are in the poorest thing superfluous.</p></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <span class="lab">What else is taken</span>
+        <ul class="taken" data-strike>
+          <li><span class="n">I</span><span class="t">his kingdom and crown</span></li>
+          <li><span class="n">II</span><span class="t">his daughters' love</span></li>
+          <li><span class="n">III</span><span class="t">a roof over his head</span></li>
+          <li><span class="n">IV</span><span class="t">his mind</span></li>
+          <li><span class="n">V</span><span class="t">Cordelia</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="quote reveal"><p>Who is it that can tell me who I am?</p><cite>Lear, 1.4 · the Fool answers: <q>Lear's shadow.</q></cite></div>
+        <div class="quote reveal"><p>Thou art the thing itself: unaccommodated man is no more but such a poor, bare, forked animal as thou art.</p><cite>Lear to Edgar, 3.4</cite></div>
+        <div class="quote reveal"><p>Thou'lt come no more,
+Never, never, never, never, never!</p><cite>Lear over Cordelia's body, 5.3</cite></div>
+      </div>
+    </div>
+    <div class="remains reveal">
+      <span class="lab">At the bottom</span>
+      <h3>Compassion, too late</h3>
+      <p>With nothing left, Lear finally thinks about other people: <q>O, I have ta'en / Too little care of this!</q> (3.4). Cordelia forgives him, <q>No cause, no cause</q> (4.7), but he loses her anyway.</p>
+      <p>Lear only starts asking the right questions once he is in the same position as the people he ignored. Looking at Edgar in the storm, he asks, <q>Is man no more than this? Consider him well</q> (3.4). When he wakes up next to Cordelia, he doesn't call himself a king anymore: <q>I am a very foolish fond old man</q> (4.7). He had to lose his crown before he could see himself honestly.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.name{font-family:var(--serif);font-weight:600;font-size:clamp(56px,9vw,140px);line-height:1;letter-spacing:.02em;margin:56px 0 8px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.namecap{color:var(--mute);font-size:15px;max-width:40em}
+.why{margin:80px 0 0;text-align:center}
+.why .de{font-family:var(--serif);font-size:clamp(40px,7vw,84px);font-style:italic;display:block}
+.why .en{display:block;font-size:18px;color:var(--mute);margin-top:6px}
+.why p{max-width:36em;margin:22px auto 0;color:#d8d3c9}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#f0d6c833;margin-top:22px}
+.cards div{background:#1f1617;padding:22px}
+.cards b{display:block;font-family:var(--serif);font-size:21px;color:var(--keep);margin-bottom:6px}
+.cards p{font-size:15.5px;margin:0;color:#d8d3c9}
+.it{font-family:var(--serif);font-style:italic;display:block;margin:8px 0;color:var(--ink)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lvl" id="levi" data-name="III · Levi" style="background:#1a1213">
+  <div class="wrap">
+    <span class="no">Level III</span>
+    <h2>Primo Levi, <i>Survival in Auschwitz</i></h2>
+    <p class="intro">In 1944, Primo Levi was sent to Auschwitz. In the chapter "On the Bottom," he describes losing everything he owned, and then his name.</p>
+    <div class="cols">
+      <div>
+        <span class="lab">What is taken on arrival</span>
+        <ul class="taken" data-strike>
+          <li><span class="n">I</span><span class="t">his home and country</span></li>
+          <li><span class="n">II</span><span class="t">his clothes</span></li>
+          <li><span class="n">III</span><span class="t">his shoes</span></li>
+          <li><span class="n">IV</span><span class="t">his hair</span></li>
+          <li><span class="n">V</span><span class="t">his name</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="name" id="name" aria-label="Primo Levi becomes 174517">Primo Levi</div>
+        <p class="namecap">His name is replaced by the number tattooed on his arm.</p>
+      </div>
+    </div>
+    <div class="why reveal">
+      <span class="de">"Hier ist kein warum."</span>
+      <span class="en">Here there is no why.</span>
+      <p>When Levi reaches for an icicle to ease his thirst, a guard takes it away. When he asks why, this is the answer. Job demanded to know why. Levi is told the question isn't allowed.</p>
+    </div>
+    <div class="remains reveal">
+      <span class="lab">At the bottom</span>
+      <h3>Small acts of humanity</h3>
+      <p>Nothing in the camp gives his suffering meaning. What he holds on to are small things people do for each other.</p>
+      <div class="cards">
+        <div><b>Steinlauf washes</b><p>Washes every day in dirty water, not to get clean but to refuse to give in.</p></div>
+        <div><b>Dante for Jean</b><p>Levi recites Dante to his friend Jean:<span class="it">fatti non foste a viver come bruti</span>"You were not made to live like animals."</p></div>
+        <div><b>Lorenzo's soup</b><p>A civilian worker brings him soup every day and asks for nothing back.</p></div>
+      </div>
+      <p style="margin-top:22px">Levi survives and writes it all down. His testimony is what remains.</p>
+      <p>This level stood out to me the most. In Job and Lear, the bottom comes with some kind of response, even if it is a whirlwind or a storm. Levi gets nothing. That is why Dante's line matters, <q>Considerate la vostra semenza</q> (consider where you came from), because it is the opposite of what the camp was trying to make him believe. Nobody in this section explains Levi's suffering, and the people who help him are the ones who don't try to.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin-top:56px}
+.tally div{background:#1a1516;padding:26px}
+.tally .v{font-family:var(--serif);font-weight:600;font-size:clamp(56px,9vw,104px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.tally .z{color:var(--red)}
+.tally small{color:var(--mute);font-size:15px}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
+.letter{background:#e9e1cf;color:#26221a;padding:20px 22px;border-radius:2px;font-family:var(--serif);font-size:17px;line-height:1.45;box-shadow:0 10px 30px -12px #000}
+.letter:nth-child(odd){transform:rotate(-.8deg)}.letter:nth-child(even){transform:rotate(.7deg)}
+.letter b{display:block;font-family:var(--sans);font-size:13px;color:#6a604c;margin-bottom:6px;font-weight:600}
+.letter.reveal{opacity:0}.letter.reveal.in{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="lvl" id="lonely" data-name="IV · Lonelyhearts" style="background:#131011">
+  <div class="wrap">
+    <span class="no">Level IV</span>
+    <h2>Nathanael West, <i>Miss Lonelyhearts</i></h2>
+    <p class="intro">This time the main character isn't the one suffering, he's the one trying to comfort. A newspaper columnist writes an advice column as "Miss Lonelyhearts." Instead of losing things, the letters keep piling up on him.</p>
+    <div class="tally">
+      <div><span class="v" id="lcount">0</span><small>letters received</small></div>
+      <div><span class="v z">0</span><small>answers he has</small></div>
+    </div>
+    <div class="letters">
+      <div class="letter reveal"><b>Sick-of-it-all</b>Seven children in twelve years, sick all the time, crying all day. What should I do?</div>
+      <div class="letter reveal"><b>Desperate</b>Sixteen, born without a nose. A good girl who can dance, but no boy will take her out. What did I do to deserve this?</div>
+      <div class="letter reveal"><b>Peter Doyle</b>A crippled gas-meter reader climbing stairs on a bad leg all day. What is any of it for?</div>
+    </div>
+    <p class="note">Letters paraphrased from the novel.</p>
+    <div class="cols">
+      <div>
+        <span class="lab">What he loses</span>
+        <ul class="taken" data-strike>
+          <li><span class="n">I</span><span class="t">the joke that protected him</span></li>
+          <li><span class="n">II</span><span class="t">Betty's simple, orderly world</span></li>
+          <li><span class="n">III</span><span class="t">his health, in a long fever</span></li>
+          <li><span class="n">IV</span><span class="t">his sense of himself</span></li>
+          <li><span class="n">V</span><span class="t">his life</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="quote who reveal"><p data-who="Shrike, his editor (paraphrased)">Your escapes: the soil, the South Seas, pleasure, art, drugs. Every one of them fails.</p></div>
+      </div>
+    </div>
+    <div class="remains reveal">
+      <span class="lab">At the bottom</span>
+      <h3>Nothing</h3>
+      <p>He convinces himself he can heal people and runs to embrace Peter Doyle. Doyle's gun goes off. He dies trying to be the answer, and the letters keep coming.</p>
+      <p>To me, Miss Lonelyhearts is what happens when one of Job's friends actually takes the job seriously. Eliphaz, Bildad, and Zophar always had an answer ready. He doesn't, and he can't live with that. The only time he really helps anyone is when he stops writing and just holds Peter Doyle's hand, which reminds me of Job's friends at their best, when <q>none spake a word unto him: for they saw that his grief was very great</q> (Job 2:13).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.bottom{background:#0a0808;padding:130px 0 110px;text-align:center}
+.bottom .no{font-family:var(--serif);color:var(--mute);font-size:15px}
+.bottom blockquote{margin:28px auto 8px;font-family:var(--serif);font-size:clamp(30px,4.8vw,54px);line-height:1.18;max-width:20em;white-space:pre-line}
+.bottom cite{margin-bottom:60px}
+.kept{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);text-align:left;margin-top:20px}
+.kept div{background:#141011;padding:24px}
+.kept span{font-size:13px;color:var(--mute);display:block}
+.kept b{display:block;font-family:var(--serif);font-size:22px;color:var(--keep);margin:4px 0 8px;line-height:1.15}
+.kept p{font-size:15px;margin:0;color:#cfc9bd}
+.thesis{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);line-height:1.45;max-width:34em;margin:64px auto 0;color:#e8e2d6}
+.up{display:inline-block;margin-top:40px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:12px 20px;min-height:44px}
+@media(max-width:820px){.kept{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kept{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="bottom" id="bottom" data-name="The bottom">
+  <div class="wrap">
+    <span class="no">The bottom</span>
+    <blockquote class="reveal">The worst is not
+So long as we can say "This is the worst."</blockquote>
+    <cite>Edgar, King Lear 4.1</cite>
+    <span class="lab" style="text-align:left">What each one finds at the bottom</span>
+    <div class="kept">
+      <div><span>Job</span><b>His voice</b><p>He keeps speaking honestly, and God says he was right.</p></div>
+      <div><span>Lear</span><b>Compassion</b><p>He finally sees other people, but too late.</p></div>
+      <div><span>Levi</span><b>Each other</b><p>Washing, Dante, a bowl of soup, and his testimony.</p></div>
+      <div><span>Miss Lonelyhearts</span><b>Nothing</b><p>He tried to be the answer.</p></div>
+    </div>
+    <p class="thesis">None of these texts explains why people suffer. What survives at the bottom isn't an answer, it's an honest voice and small acts of care. As Edgar says, <q>Speak what we feel, not what we ought to say</q> (5.3).</p>
+    <a class="up" href="#surface">Return to the surface ↑</a>
+  </div>
+</section>
+
+<style>
+.foot{background:#0a0808;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:13.5px}
+</style>
+<footer class="foot"><div class="wrap"><p>Sources: Book of Job (KJV) · Shakespeare, <i>King Lear</i> (Folger) · Dante, <i>Inferno</i> XXVI · Primo Levi, <i>Survival in Auschwitz</i> · Nathanael West, <i>Miss Lonelyhearts</i>. Levi and West are paraphrased except for the one marked quote.</p></div></footer>
+
+<script>
+{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const ease=t=>1-Math.pow(1-t,3);
+
+function countTo(el,from,to,ms,done){
+  if(still){el.textContent=fmt(to);done&&done();return}
+  const t0=performance.now();
+  const tick=now=>{const p=Math.min(1,(now-t0)/ms);el.textContent=fmt(from+(to-from)*ease(p));p<1?requestAnimationFrame(tick):done&&done()};
+  requestAnimationFrame(tick);
+}
+
+const once=(els,fn,opt={threshold:.35})=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);io.unobserve(e.target)}}),opt);
+  els.forEach(el=>io.observe(el));
+};
+
+once(document.querySelectorAll(".reveal"),el=>el.classList.add("in"),{threshold:.2});
+
+once(document.querySelectorAll("[data-strike]"),list=>{
+  [...list.children].forEach((li,k)=>{
+    setTimeout(()=>{
+      const n=li.querySelector(".n[data-n]");
+      if(n)countTo(n,+n.dataset.n,0,1400,()=>li.classList.add("gone"));
+      else li.classList.add("gone");
+    },still?0:450+k*380);
+  });
+},{threshold:.5});
+
+const knum=document.getElementById("knum");
+let kcur=100;
+const kio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  document.querySelectorAll(".kstep").forEach(s=>s.classList.toggle("on",s===e.target));
+  const to=+e.target.dataset.k;
+  if(to!==kcur){countTo(knum,kcur,to,700);kcur=to}
+  knum.classList.toggle("zero",to===0);
+}),{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll(".kstep").forEach(s=>kio.observe(s));
+
+const nameEl=document.getElementById("name");
+once([nameEl],el=>{
+  const target="174517",start="Primo Levi";
+  if(still){el.textContent=target;return}
+  const t0=performance.now(),ms=2400,digits="0123456789";
+  const tick=now=>{
+    const p=Math.min(1,(now-t0)/ms);
+    const len=Math.round(start.length+(target.length-start.length)*p);
+    let s="";
+    for(let i=0;i<len;i++){
+      const lock=p*len*1.15>i+len*.15;
+      s+=lock&&p>.55?target[i]??"":(Math.random()<p?digits[Math.random()*10|0]:(start[i]??""));
+    }
+    el.textContent=p<1?s:target;
+    if(p<1)requestAnimationFrame(tick);
+  };
+  setTimeout(()=>requestAnimationFrame(tick),500);
+},{threshold:.6});
+
+const lc=document.getElementById("lcount");
+let letters=0,timer=null;
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&!timer){
+    if(still){letters=1000;lc.textContent=fmt(letters)+"+";return}
+    timer=setInterval(()=>{letters+=1+(Math.random()*4|0);lc.textContent=fmt(letters)},140);
+  }else if(!e.isIntersecting&&timer){clearInterval(timer);timer=null}
+}),{threshold:.1}).observe(lc);
+
+const secs=[...document.querySelectorAll("[data-name]")];
+const ticks=document.getElementById("ticks"),fill=document.getElementById("fill"),dot=document.getElementById("dot");
+const rtext=document.getElementById("rtext"),rbar=document.getElementById("rbar");
+ticks.innerHTML=secs.map(s=>`<span>${s.dataset.name}</span>`).join("");
+const tickEls=[...ticks.children];
+function layout(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  secs.forEach((s,k)=>{tickEls[k].style.top=Math.min(100,s.offsetTop/max*100)+"%"});
+}
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?Math.min(1,scrollY/max):0;
+  fill.style.height=p*100+"%";dot.style.top=p*100+"%";rbar.style.width=p*100+"%";
+  let cur=0;secs.forEach((s,k)=>{if(scrollY+innerHeight*.4>=s.offsetTop)cur=k});
+  tickEls.forEach((t,k)=>t.classList.toggle("on",k===cur));
+  rtext.textContent=secs[cur].dataset.name+" · depth "+Math.round(p*100)+"%";
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",()=>{layout();onScroll()});
+addEventListener("load",()=>{layout();onScroll()});
+layout();onScroll();
+}
+</script>
+</body>
+</html>
